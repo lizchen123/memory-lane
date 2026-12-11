@@ -74,7 +74,7 @@ function HomePage() {
   return <>
     <section className="welcome-row"><div><div className="eyebrow"><Sun size={16} /> A LITTLE MOMENT FOR YOU</div><h1>Good {greeting}, Margaret<span className="heading-dot">.</span></h1><p>It's lovely to see you. What would you like to do today?</p></div><div className="date-pill"><Sun size={19} /> {dateLabel}</div></section>
     <section className="hero">
-      <div className="hero-copy"><div className="hero-tag"><span /> HERE FOR YOU, ALWAYS</div><h2>A little conversation<br /><em>can brighten the day.</em></h2><p>I'd love to hear how you're doing today. Let's spend a little time together.</p><Link to="/chat" className="button button-dark">Start chatting <ArrowRight size={19} /></Link><div className="hero-note"><span className="tiny-avatar"><Heart size={14} fill="currentColor" /></span> A friendly face, whenever you need one</div></div>
+      <div className="hero-copy"><div className="hero-tag"><span /> LET'S CHAT · HERE FOR YOU</div><h2>A little conversation<br /><em>can brighten the day.</em></h2><p>I'd love to hear how you're doing today. Let's spend a little time together.</p><Link to="/chat" className="button button-dark">Start chatting <ArrowRight size={19} /></Link><div className="hero-note"><span className="tiny-avatar"><Heart size={14} fill="currentColor" /></span> A friendly face, whenever you need one</div></div>
       <div className="hero-image" role="img" aria-label="Sunlight shining through a peaceful green forest"><div className="image-note"><span className="note-icon"><MessageCircle size={20} /></span><span><strong>There's always time</strong><small>for a little hello.</small></span><Heart size={17} /></div></div>
     </section>
     <section className="activities-section"><div className="section-heading"><div><div className="eyebrow"><Flower2 size={15} /> A LITTLE SOMETHING FOR YOU</div><h2>How would you like to spend your time?</h2><p>Choose whatever feels right for you today.</p></div><span className="section-doodle"><Sparkles size={25} /></span></div><div className="activity-grid">{activities.map(item => <ActivityCard key={item.title} item={item} />)}</div></section>
@@ -143,5 +143,5 @@ export default function App() {
     return () => window.removeEventListener('hashchange', updatePath)
   }, [])
   const Page = pages[path] || HomePage
-  return <><a href="#main-content" className="skip-link">Skip to content</a><Header path={path} /><main id="main-content" className="main-container"><Page /></main><Footer /></>
+  return <><a href="#main-content" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main-content').focus() }}>Skip to content</a><Header path={path} /><main id="main-content" className="main-container" tabIndex="-1"><Page /></main><Footer /></>
 }
